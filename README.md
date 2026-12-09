@@ -178,7 +178,7 @@ gcloud run deploy rayan-backend \
 
 ```bash
 cd frontend
-npm install
+pnpm install
 
 BACKEND_URL=$(gcloud run services describe rayan-backend \
   --region us-central1 --format='value(status.url)')
@@ -188,7 +188,7 @@ VITE_WS_URL=wss://${BACKEND_URL#https://}/ws
 VITE_API_URL=$BACKEND_URL
 EOF
 
-npm run build
+pnpm build
 firebase deploy --only hosting
 ```
 
@@ -443,9 +443,9 @@ ruff check . && ruff format .
 
 # Frontend
 cd frontend
-npm run dev
-npm run lint
-npm test
+pnpm dev
+pnpm lint
+pnpm test
 ```
 
 ---
